@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🐍 Snake Game - Earn & Redeem
 
-## Getting Started
+A modern, mobile-friendly snake game built with Next.js where players earn coins and redeem exclusive coupons from top Indian brands.
 
-First, run the development server:
+## 🎮 Features
 
+### Game Features
+- **Classic Snake Gameplay**: Control the snake to collect food and grow longer
+- **Coin System**: Earn 5 coins for each food collected
+- **High Score Tracking**: Best performance saved locally
+- **Pause/Resume**: Spacebar to pause (desktop) or on-screen button (mobile)
+- **Confetti Celebration**: Animated celebration when game ends with coins earned
+
+### Controls
+- **Desktop**: Arrow keys to move, Space to pause
+- **Mobile**: 
+  - Swipe gestures (up/down/left/right)
+  - On-screen directional buttons
+  - Touch-friendly controls
+
+### Coupon Store
+- **Browse Coupons**: View discount coupons from popular Indian brands
+- **Redeem with Coins**: Use earned coins to unlock coupons
+- **Categories**: Electronics, Food Delivery, Grocery, Beauty, Home & Kitchen
+- **Instant Code Generation**: Get unique coupon codes instantly
+- **Direct Brand Links**: One-click copy code and visit brand website
+
+### Supported Brands
+1. **boAt** (15% OFF) - Audio products - 150 coins
+2. **Portronics** (20% OFF) - Tech accessories - 120 coins
+3. **Zepto** (₹100 OFF) - Grocery orders - 80 coins
+4. **Swiggy** (₹150 OFF) - Food delivery - 100 coins
+5. **BellaVita** (25% OFF) - Luxury perfumes - 200 coins
+6. **Frido** (30% OFF) - Kitchen appliances - 180 coins
+
+## 🚀 Getting Started
+
+### Installation
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Development
+```bash
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open [http://localhost:3000](http://localhost:3000) to play!
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Build for Production
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## 📱 User Flow
 
-To learn more about Next.js, take a look at the following resources:
+1. **Play Game** → Earn coins by collecting food (5 coins per food)
+2. **Visit Store** → Browse available coupons from Indian brands
+3. **Redeem Coupon** → Use earned coins to unlock discount coupons
+4. **Get Code** → Receive unique coupon code instantly
+5. **Use Discount** → Copy code and visit brand website to redeem
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🎨 Design
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Sophisticated Dark Theme**: Slate grays with emerald and gold accents
+- **Mobile-First**: Fully responsive design
+- **Bottom Navigation**: Easy access to Home and Store
+- **Smooth Animations**: Confetti, transitions, and hover effects
+- **Glassmorphism**: Modern backdrop blur effects
 
-## Deploy on Vercel
+## 💾 Data Persistence
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+All game progress is saved locally:
+- Total coins earned across all games
+- Best score in a single game
+- Redeemed coupons with codes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS 4
+- **Animations**: canvas-confetti
+- **Storage**: localStorage
+
+## 📝 License
+
+MIT
+
+---
+
+Made with ❤️ for Indian gamers
