@@ -6,8 +6,8 @@ import { usePathname } from "next/navigation";
 export default function BottomNav() {
   const pathname = usePathname();
 
-  // Don't show on game page for better gaming experience
-  if (pathname === "/game") {
+  // Don't show on game pages for better gaming experience
+  if (pathname === "/game" || pathname === "/flappy") {
     return null;
   }
 

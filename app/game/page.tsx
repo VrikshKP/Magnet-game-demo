@@ -2,13 +2,15 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import confetti from "canvas-confetti";
 
-const GRID_SIZE = 20;
-const CELL_SIZE = 20;
-const INITIAL_SNAKE = [{ x: 10, y: 10 }];
+// Game: sam.io - A meme game based on Sam Altman and Elon Musk's Twitter banters
+const GRID_SIZE = 10;
+const CELL_SIZE = 40;
+const INITIAL_SNAKE = [{ x: 5, y: 5 }];
 const INITIAL_DIRECTION = { x: 1, y: 0 };
-const GAME_SPEED = 150;
+const GAME_SPEED = 300;
 const COINS_PER_FOOD = 5;
 
 type Position = { x: number; y: number };
@@ -17,7 +19,7 @@ type Direction = { x: number; y: number };
 export default function GamePage() {
   const [snake, setSnake] = useState<Position[]>(INITIAL_SNAKE);
   const [direction, setDirection] = useState<Direction>(INITIAL_DIRECTION);
-  const [food, setFood] = useState<Position>({ x: 15, y: 15 });
+  const [food, setFood] = useState<Position>({ x: 7, y: 7 });
   const [isGameOver, setIsGameOver] = useState(false);
   const [coinsThisGame, setCoinsThisGame] = useState(0);
   const [totalCoins, setTotalCoins] = useState(0);
@@ -239,22 +241,32 @@ export default function GamePage() {
   }, [isGameOver, isPaused, food, coinsThisGame, totalCoins, highScore, generateFood]);
 
   return (
-    <div className="min-h-screen bg-[#000000] flex flex-col items-center justify-center p-4">
-      <div className="mb-4 flex flex-col sm:flex-row items-center gap-4 w-full max-w-md justify-between">
+    <div className="min-h-screen bg-[#000000] flex flex-col items-center justify-start p-3 sm:justify-center sm:p-4">
+      {/* Game Title */}
+      <div className="mb-3 sm:mb-6 text-center">
+        <h1 className="text-3xl sm:text-5xl font-bold text-white mb-1">
+          sam.io
+        </h1>
+        <p className="text-gray-400 text-xs sm:text-base">
+          Collect all the Elons! 🚀
+        </p>
+      </div>
+
+      <div className="mb-3 sm:mb-4 flex flex-row items-center gap-2 sm:gap-4 w-full max-w-md justify-between px-2">
         <Link
           href="/"
-          className="px-6 py-2 bg-[#0D0D0D] hover:bg-[#222222] text-gray-200 rounded-xl transition-colors backdrop-blur-sm border border-[#222222]"
+          className="px-3 py-1.5 sm:px-6 sm:py-2 bg-[#0D0D0D] hover:bg-[#222222] text-gray-200 rounded-lg sm:rounded-xl text-sm sm:text-base transition-colors backdrop-blur-sm border border-[#222222]"
         >
           ← Home
         </Link>
-        <div className="flex gap-4 text-gray-200 text-lg font-bold">
-          <div className="px-4 py-2 bg-[#0D0D0D] rounded-xl backdrop-blur-sm border border-[#222222] flex items-center gap-2">
-            <span className="text-amber-400">🪙</span>
-            <span>{coinsThisGame}</span>
+        <div className="flex gap-2 sm:gap-4 text-gray-200 text-base sm:text-lg font-bold">
+          <div className="px-2 py-1 sm:px-4 sm:py-2 bg-[#0D0D0D] rounded-lg sm:rounded-xl backdrop-blur-sm border border-[#222222] flex items-center gap-1 sm:gap-2">
+            <span className="text-amber-400 text-sm sm:text-base">🪙</span>
+            <span className="text-sm sm:text-base">{coinsThisGame}</span>
           </div>
-          <div className="px-4 py-2 bg-[#0D0D0D] rounded-xl backdrop-blur-sm border border-[#222222] flex items-center gap-2">
+          <div className="px-2 py-1 sm:px-4 sm:py-2 bg-[#0D0D0D] rounded-lg sm:rounded-xl backdrop-blur-sm border border-[#222222] flex items-center gap-1 sm:gap-2">
             <span className="text-xs text-gray-500">Best:</span>
-            <span className="text-amber-400">{highScore}</span>
+            <span className="text-amber-400 text-sm sm:text-base">{highScore}</span>
           </div>
         </div>
       </div>
@@ -283,36 +295,57 @@ export default function GamePage() {
           ))}
         </div>
 
-        {/* Snake */}
+        {/* Snake - Sam Altman's faces */}
         {snake.map((segment, index) => (
           <div
             key={index}
-            className={`absolute ${
-              index === 0 ? "bg-[#814AC8]" : "bg-[#9D5FE0]"
-            } rounded-sm transition-all`}
+            className="absolute transition-all"
             style={{
               left: segment.x * CELL_SIZE,
               top: segment.y * CELL_SIZE,
-              width: CELL_SIZE - 2,
-              height: CELL_SIZE - 2,
-              boxShadow: index === 0 ? "0 0 15px rgba(129, 74, 200, 0.8)" : "none",
+              width: CELL_SIZE - 4,
+              height: CELL_SIZE - 4,
             }}
-          />
+          >
+            {index === 0 ? (
+              <Image
+                src="/game/sam.png"
+                alt="Sam"
+                width={CELL_SIZE - 4}
+                height={CELL_SIZE - 4}
+                className="rounded-full"
+                style={{
+                  boxShadow: "0 0 20px rgba(129, 74, 200, 0.9)",
+                }}
+              />
+            ) : (
+              <div
+                className="w-full h-full bg-[#9D5FE0] rounded-md"
+              />
+            )}
+          </div>
         ))}
 
-        {/* Food (Coin) */}
+        {/* Food - Elon's face */}
         <div
-          className="absolute rounded-full animate-pulse flex items-center justify-center text-lg"
+          className="absolute animate-pulse"
           style={{
             left: food.x * CELL_SIZE,
             top: food.y * CELL_SIZE,
-            width: CELL_SIZE - 2,
-            height: CELL_SIZE - 2,
-            background: "linear-gradient(135deg, #FFD700 0%, #FFA500 100%)",
-            boxShadow: "0 0 20px rgba(255, 215, 0, 0.6)",
+            width: CELL_SIZE - 4,
+            height: CELL_SIZE - 4,
           }}
         >
-          🪙
+          <Image
+            src="/game/elon.png"
+            alt="Elon"
+            width={CELL_SIZE - 4}
+            height={CELL_SIZE - 4}
+            className="rounded-full"
+            style={{
+              boxShadow: "0 0 25px rgba(255, 215, 0, 0.8)",
+            }}
+          />
         </div>
 
         {/* Game Over Overlay */}
@@ -347,44 +380,44 @@ export default function GamePage() {
       </div>
 
       {/* Mobile Controls */}
-      <div className="mt-6 grid grid-cols-3 gap-2 sm:hidden">
+      <div className="mt-3 sm:mt-6 grid grid-cols-3 gap-1.5 sm:hidden">
         <div />
         <button
           onClick={() => changeDirection({ x: 0, y: -1 })}
-          className="w-16 h-16 bg-[#0D0D0D] hover:bg-[#222222] active:bg-[#814AC8] text-gray-200 rounded-xl flex items-center justify-center text-2xl backdrop-blur-sm transition-colors border border-[#222222]"
+          className="w-14 h-14 bg-[#0D0D0D] hover:bg-[#222222] active:bg-[#814AC8] text-gray-200 rounded-lg flex items-center justify-center text-2xl backdrop-blur-sm transition-colors border border-[#222222]"
         >
           ↑
         </button>
         <div />
         <button
           onClick={() => changeDirection({ x: -1, y: 0 })}
-          className="w-16 h-16 bg-[#0D0D0D] hover:bg-[#222222] active:bg-[#814AC8] text-gray-200 rounded-xl flex items-center justify-center text-2xl backdrop-blur-sm transition-colors border border-[#222222]"
+          className="w-14 h-14 bg-[#0D0D0D] hover:bg-[#222222] active:bg-[#814AC8] text-gray-200 rounded-lg flex items-center justify-center text-2xl backdrop-blur-sm transition-colors border border-[#222222]"
         >
           ←
         </button>
         <button
           onClick={() => setIsPaused(!isPaused)}
-          className="w-16 h-16 bg-[#0D0D0D] hover:bg-[#222222] active:bg-[#814AC8] text-gray-200 rounded-xl flex items-center justify-center text-xl backdrop-blur-sm transition-colors border border-[#222222]"
+          className="w-14 h-14 bg-[#0D0D0D] hover:bg-[#222222] active:bg-[#814AC8] text-gray-200 rounded-lg flex items-center justify-center text-xl backdrop-blur-sm transition-colors border border-[#222222]"
         >
           {isPaused ? "▶" : "⏸"}
         </button>
         <button
           onClick={() => changeDirection({ x: 1, y: 0 })}
-          className="w-16 h-16 bg-[#0D0D0D] hover:bg-[#222222] active:bg-[#814AC8] text-gray-200 rounded-xl flex items-center justify-center text-2xl backdrop-blur-sm transition-colors border border-[#222222]"
+          className="w-14 h-14 bg-[#0D0D0D] hover:bg-[#222222] active:bg-[#814AC8] text-gray-200 rounded-lg flex items-center justify-center text-2xl backdrop-blur-sm transition-colors border border-[#222222]"
         >
           →
         </button>
         <div />
         <button
           onClick={() => changeDirection({ x: 0, y: 1 })}
-          className="w-16 h-16 bg-[#0D0D0D] hover:bg-[#222222] active:bg-[#814AC8] text-gray-200 rounded-xl flex items-center justify-center text-2xl backdrop-blur-sm transition-colors border border-[#222222]"
+          className="w-14 h-14 bg-[#0D0D0D] hover:bg-[#222222] active:bg-[#814AC8] text-gray-200 rounded-lg flex items-center justify-center text-2xl backdrop-blur-sm transition-colors border border-[#222222]"
         >
           ↓
         </button>
         <div />
       </div>
 
-      <div className="mt-6 text-gray-500 text-center text-sm">
+      <div className="mt-2 sm:mt-6 text-gray-500 text-center text-xs sm:text-sm pb-20 sm:pb-0">
         <p className="hidden sm:block">Use arrow keys to control • Space to pause</p>
         <p className="sm:hidden">Swipe or use buttons to control</p>
       </div>
